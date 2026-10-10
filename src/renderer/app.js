@@ -243,9 +243,9 @@
       middle.append(fieldViews[sicht.id].root);
     }
     if (section.fields.some((f) => f.normal)) {
-      tools.append(h('button', { class: 'mini ok', title: 'Leere Felder dieses Organs auf unauffällig setzen', onclick: () => applyNormal([section]) }, '✓'));
+      tools.append(h('button', { class: 'mini ok', title: 'Leere Felder dieser Karte auf unauffällig setzen', onclick: () => applyNormal([section]) }, '✓'));
     }
-    tools.append(h('button', { class: 'mini', title: 'Auswahl dieses Organs löschen', onclick: () => clearSections([section]) }, '×'));
+    tools.append(h('button', { class: 'mini', title: 'Auswahl dieser Karte löschen', onclick: () => clearSections([section]) }, '×'));
 
     const body = h('div', { class: 'card-body' });
     const measures = buildCardMeasures(section);
@@ -366,7 +366,7 @@
       };
     } else if (field.type === 'text') {
       const ta = h('textarea', {
-        placeholder: 'Freitext, wird am Ende des organweisen Befunds angefügt',
+        placeholder: 'Freitext, wird am Ende des Befunds angefügt',
         oninput: (e) => { state.assess[field.id] = e.target.value; setDirty(true); updateReport(); },
       });
       root.append(ta);

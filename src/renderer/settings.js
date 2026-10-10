@@ -114,9 +114,9 @@
         h('section', {},
           h('h4', {}, 'Befundtext'),
           h('div', { class: 'form-grid' },
-            'Organweiser Befundtext', checkbox(draft.befundText, (v) => { draft.befundText = v; }),
+            'Gegliederter Befundtext', checkbox(draft.befundText, (v) => { draft.befundText = v; }),
             'Messwerte ausgeben', select(draft.measuresMode, [['text', 'in Klammern im Text'], ['liste', 'als Liste am Beginn'], ['keine', 'nicht ausgeben']], (v) => { draft.measuresMode = v; }),
-            'Organ-Überschriften', checkbox(draft.sectionHeadings, (v) => { draft.sectionHeadings = v; }),
+            'Überschriften je Karte', checkbox(draft.sectionHeadings, (v) => { draft.sectionHeadings = v; }),
             'Automatische Bewertung', checkbox(draft.autoGrade, (v) => { draft.autoGrade = v; }),
           )),
         MODULES.length ? h('section', {},
@@ -130,7 +130,7 @@
             'Formelwert Soll-HF', numberInput(draft.calc.hfBase, (v) => { draft.calc.hfBase = v; }))),
         h('section', {},
           h('h4', {}, 'Zusammenfassung'),
-          h('p', { class: 'note' }, 'Fasst alle auffälligen Befunde (Diagnose-Bausteine) und nicht einsehbare Organe zusammen und schließt mit dem Satz für den übrigen Befund. Ist nichts auffällig, erscheint der Text für den Normalbefund.'),
+          h('p', { class: 'note' }, 'Fasst alle auffälligen Befunde (Diagnose-Bausteine) und nicht einsehbare Bereiche zusammen und schließt mit dem Satz für den übrigen Befund. Ist nichts auffällig, erscheint der Text für den Normalbefund.'),
           h('div', { class: 'form-grid' },
             'Zusammenfassung erzeugen', checkbox(draft.summary.enabled, (v) => { draft.summary.enabled = v; }),
             'Überschrift', text(draft.summary.title, (v) => { draft.summary.title = v; }),
@@ -262,7 +262,7 @@
 
     function renderTemplates() {
       body.append(
-        h('p', { class: 'note' }, 'Befundtext = Satz im organweisen Befund. Diagnose = Kurzform für Zusammenfassung und Diagnosen; leer lassen, wenn die Auswahl unauffällig ist. Platzhalter: {m} Messwerte · {m:ID} ein Messwert · {seite} rechts/links/beidseits · {Niere|Nieren} Einzahl bzw. Mehrzahl (bei beidseits) · {feld:ID} Einschub eines anderen Feldes · {liste} gewählte Einträge. Leerer Befundtext = Satz entfällt.'),
+        h('p', { class: 'note' }, 'Befundtext = Satz im Befund. Diagnose = Kurzform für Zusammenfassung und Diagnosen; leer lassen, wenn die Auswahl unauffällig ist. Platzhalter: {m} Messwerte · {m:ID} ein Messwert · {seite} rechts/links/beidseits · {Niere|Nieren} Einzahl bzw. Mehrzahl (bei beidseits) · {feld:ID} Einschub eines anderen Feldes · {liste} gewählte Einträge. Leerer Befundtext = Satz entfällt.'),
         resetButton('Textbausteine', ['templates', 'diagTemplates']),
       );
       for (const section of SECTIONS) {
