@@ -1,0 +1,65 @@
+{
+  "name": "ergobefund",
+  "productName": "Ergobefund",
+  "version": "0.1.0",
+  "description": "Befundgenerator für Ergometrie",
+  "author": "Ergobefund",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "icon": "electron scripts/make-icon.js",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist": "electron-builder --mac --win --publish never"
+  },
+  "build": {
+    "appId": "com.ergobefund.app",
+    "productName": "Ergobefund",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["universal"]
+        }
+      ],
+      "artifactName": "Ergobefund-mac-universal.${ext}",
+      "category": "public.app-category.medical",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "afterPack": "scripts/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Ergobefund-windows-portable.exe"
+    }
+  },
+  "license": "MIT",
+  "homepage": "https://fmatsch.github.io/ergobefund/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fmatsch/ergobefund.git"
+  },
+  "private": true,
+  "devDependencies": {
+    "electron": "^44.3.0",
+    "electron-builder": "^26.15.3"
+  }
+}

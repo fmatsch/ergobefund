@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Ergobefund</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="toolbar">
+      <div class="brand">Ergobefund</div>
+      <div class="record-status" id="record-status"></div>
+      <button class="gdt-badge" id="gdt-badge" type="button" hidden></button>
+      <div class="spacer"></div>
+      <button id="btn-new">Neu</button>
+      <button id="btn-all-normal" title="Alle noch leeren Felder auf unauffällig setzen – gewählte Befunde bleiben erhalten">✓ Alles normal</button>
+      <button id="btn-clear-all" title="Alle Auswahlen löschen (Patientendaten und Messwerte bleiben)">Alles leeren</button>
+      <div class="menu-wrap">
+        <button id="btn-presets" title="Befunde aus einer Vorlage übernehmen">Vorlagen ▾</button>
+        <div class="menu" id="preset-menu" hidden></div>
+      </div>
+      <button id="btn-archive">Archiv</button>
+      <button id="btn-save" class="primary">Speichern</button>
+      <button id="btn-settings">Einstellungen</button>
+    </header>
+
+    <div class="banner" id="gdt-banner" hidden>
+      <span id="gdt-banner-text"></span>
+      <div class="spacer"></div>
+      <button id="gdt-banner-apply" class="primary">Übernehmen (ungespeicherte Änderungen verwerfen)</button>
+      <button id="gdt-banner-dismiss">Auftrag ignorieren</button>
+    </div>
+
+    <section class="patient" id="patient">
+      <label>Name <input data-p="name"></label>
+      <label>Vorname <input data-p="vorname"></label>
+      <label>Geb.-Datum <input data-p="geburtsdatum" type="date"></label>
+      <label>Pat.-ID <input data-p="patId"></label>
+      <label>Geschlecht
+        <select data-p="sex"><option value="">–</option><option value="w">weiblich</option><option value="m">männlich</option></select>
+      </label>
+      <label>Untersuchung <input data-p="datum" type="date"></label>
+      <label>Untersucher <input data-p="untersucher"></label>
+      <label class="wide">Indikation <input data-p="indikation"></label>
+    </section>
+
+    <div class="prev-strip" id="prev-strip" hidden>
+      <span>📋 Vorbefund vom <strong id="prev-date"></strong> im Archiv – frühere Werte stehen neben den Messfeldern.</span>
+      <button id="prev-show" class="link">Befundtext anzeigen</button>
+      <label><input type="checkbox" id="prev-compare"> Vergleich in den Befund übernehmen</label>
+    </div>
+
+    <main class="workspace">
+      <div class="assessments" id="assessments"></div>
+      <aside class="output">
+        <div class="output-inner">
+          <div class="output-head">
+            <h3>Befundtext</h3>
+            <span class="report-mode" id="report-mode">wird automatisch erstellt</span>
+          </div>
+          <textarea id="report" spellcheck="true" placeholder="Befunde in der Maske anklicken – der Text entsteht automatisch …"></textarea>
+          <div class="edited-bar" id="edited-bar" hidden>
+            <span>Text von Hand geändert – neue Auswahlen werden nicht mehr übernommen.</span>
+            <button id="btn-regenerate">Neu erstellen</button>
+          </div>
+          <div class="row">
+            <button id="btn-copy" title="Strg/⌘ + Enter">Kopieren</button>
+            <button id="btn-pdf">PDF</button>
+            <button id="btn-print">Drucken</button>
+          </div>
+          <button id="btn-gdt-send" class="primary" hidden>An Praxissoftware senden</button>
+          <button id="btn-reset-auto" class="link">Automatische Bewertung neu anwenden</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="archive-dialog">
+    <header><h2>Befundarchiv</h2><input id="archive-search" type="search" placeholder="Suche nach Name, ID, Datum …"></header>
+    <div class="archive-list" id="archive-list"></div>
+    <footer><span class="hint" id="archive-path"></span><div class="spacer"></div><button data-close>Schließen</button></footer>
+  </dialog>
+
+  <dialog id="prev-dialog">
+    <header><h2 id="prev-dialog-title">Vorbefund</h2></header>
+    <div class="prev-text" id="prev-dialog-text"></div>
+    <footer><div class="spacer"></div><button data-close>Schließen</button></footer>
+  </dialog>
+
+  <dialog id="settings-dialog"></dialog>
+  <dialog id="prompt-dialog"></dialog>
+  <dialog id="security-dialog"></dialog>
+
+  <div id="toast" role="status"></div>
+  <div id="print-view" aria-hidden="true"></div>
+
+  <script src="../shared/schema.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/calc.js"></script>
+  <script src="../shared/report.js"></script>
+  <script src="settings.js"></script>
+  <script src="security.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
