@@ -51,8 +51,10 @@ npm run icon       # build/icon.png aus build/icon.svg neu erzeugen (danach nach
 ```
 
 Die Programme sind nicht signiert:
-- **macOS:** ZIP entpacken, `Ergobefund.app` nach „Programme“ ziehen, beim ersten Start Rechtsklick → „Öffnen“.
-  Falls „beschädigt“ gemeldet wird: `xattr -cr /Applications/Ergobefund.app`
+- **macOS:** ZIP entpacken und `Ergobefund.app` nach „Programme“ ziehen. Beim ersten Start meldet macOS,
+  dass Apple die App nicht überprüfen konnte: auf „Fertig“ klicken, dann Systemeinstellungen →
+  Datenschutz & Sicherheit → ganz unten „Dennoch öffnen“. (Rechtsklick → „Öffnen“ wirkt seit macOS 15 nicht mehr.)
+  Erscheint der Knopf nicht oder wird „beschädigt“ gemeldet: `xattr -dr com.apple.quarantine /Applications/Ergobefund.app`
 - **Windows:** SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“.
 
 ## Anbindung an EOSWIN (GDT 2.1)

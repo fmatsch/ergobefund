@@ -111,7 +111,9 @@ Empfehlung: ergometrische Kontrolle in 12 Monaten.</div>
       <div class="two">
         <div class="card">
           <h3>macOS</h3>
-          <p>ZIP öffnen und <code>Ergobefund.app</code> in den Ordner „Programme“ ziehen. Beim ersten Start: <strong>Rechtsklick → Öffnen</strong> und bestätigen (die App ist nicht bei Apple notarisiert).</p>
+          <p>ZIP mit Doppelklick entpacken und <code>Ergobefund.app</code> in den Ordner „Programme“ ziehen – nicht direkt aus dem Download-Ordner starten.</p>
+          <p>Beim ersten Start meldet macOS, dass Apple die App nicht überprüfen konnte. Dann auf <strong>Fertig</strong> klicken (nicht auf „In den Papierkorb legen“), <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit</strong> öffnen, ganz nach unten zum Abschnitt „Sicherheit“ scrollen und dort auf <strong>Dennoch öffnen</strong> klicken. Der Knopf erscheint nur kurz nach dem Startversuch. <em>Rechtsklick → Öffnen funktioniert seit macOS 15 nicht mehr.</em></p>
+          <p>Erscheint der Knopf nicht oder meldet macOS „beschädigt“, hilft diese Zeile im Programm „Terminal“:<br><code>xattr -dr com.apple.quarantine /Applications/Ergobefund.app</code></p>
         </div>
         <div class="card">
           <h3>Windows</h3>
