@@ -1,7 +1,7 @@
 {
   "name": "ergobefund",
   "productName": "Ergobefund",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Befundgenerator für Ergometrie",
   "author": "Ergobefund",
   "main": "src/main/main.js",
