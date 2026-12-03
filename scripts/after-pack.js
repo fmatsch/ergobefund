@@ -8,7 +8,7 @@ const path = require('node:path');
 exports.default = async function afterPack(context) {
   if (context.electronPlatformName !== 'darwin') return;
   // Liegt ein echtes Developer-ID-Zertifikat vor, signiert electron-builder gleich danach selbst.
-  if (process.env.CSC_LINK || process.env.CSC_NAME) return;
+  if (process.env.CSC_LINK || process.env.CSC_NAME || process.env.CSC_KEYCHAIN) return;
   // Universal-Build: Die x64-/arm64-Zwischenstände (…-temp) müssen unsigniert und identisch bleiben,
   // sonst schlägt das Zusammenführen fehl. Signiert wird nur die fertige Universal-App.
   if (context.appOutDir.endsWith('-temp')) return;
