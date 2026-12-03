@@ -50,11 +50,9 @@ npm run dist:win   # dist/Ergobefund-windows-portable.exe
 npm run icon       # build/icon.png aus build/icon.svg neu erzeugen (danach nach src/assets/ kopieren)
 ```
 
-Die Programme sind nicht signiert:
-- **macOS:** ZIP entpacken und `Ergobefund.app` nach „Programme“ ziehen. Beim ersten Start meldet macOS,
-  dass Apple die App nicht überprüfen konnte: auf „Fertig“ klicken, dann Systemeinstellungen →
-  Datenschutz & Sicherheit → ganz unten „Dennoch öffnen“. (Rechtsklick → „Öffnen“ wirkt seit macOS 15 nicht mehr.)
-  Erscheint der Knopf nicht oder wird „beschädigt“ gemeldet: `xattr -dr com.apple.quarantine /Applications/Ergobefund.app`
+Erster Start:
+- **macOS:** ZIP entpacken und `Ergobefund.app` nach „Programme“ ziehen. Die App ist mit Developer-ID signiert
+  und bei Apple notarisiert; beim ersten Start fragt macOS nur einmal nach („aus dem Internet geladen“) → „Öffnen“.
 - **Windows:** SmartScreen → „Weitere Informationen“ → „Trotzdem ausführen“.
 
 ## Anbindung an EOSWIN (GDT 2.1)
