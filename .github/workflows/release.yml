@@ -115,7 +115,7 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "$APP"
           lipo -archs "$APP/Contents/MacOS/Ergobefund"
           if [ "${MAC_SIGNED:-}" = "1" ]; then
-            codesign -dv "$APP" 2>&1 | grep -E "Authority=Developer ID Application"
+            codesign -dvv "$APP" 2>&1 | grep -E "Authority=Developer ID Application"
           fi
           if [ "${MAC_NOTARIZED:-}" = "1" ]; then
             xcrun stapler validate "$APP"
